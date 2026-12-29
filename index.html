@@ -242,6 +242,7 @@ body.ab .wrap{display:none}#about{scroll-margin-top:90px;max-width:760px;margin:
 <textarea id="src" spellcheck="false" aria-label="Formatted text"></textarea>
 
 <div class="save" id="st" role="status"></div>
+<details class="fold"><summary>Templates</summary><div class="proj" id="tpl"><button class="b alt" type="button" data-t="Timeline">Timeline</button><button class="b alt" type="button" data-t="Project update">Project update</button><button class="b alt" type="button" data-t="Research findings">Research findings</button><button class="b alt" type="button" data-t="Comparison">Comparison</button><button class="b alt" type="button" data-t="Announcement">Announcement</button><button class="b alt" type="button" data-t="Example">Example</button></div><p class="ctl-export-note">Replace the words in [brackets].</p></details>
 <details class="fold"><summary>Format guide</summary>
 <div class="ctl-hint-box">
   <code># Title</code> makes the heading. A blank line starts a new card. For a timeline card, start with <code>## Dates | Title</code> (add <code>| projected</code> for a dashed card), then lines like <code>Nov 11 | what happened</code>. Lines starting <code>&gt;</code> make a highlight box. Without <code>##</code>, the block is a plain card; wrap words in <code>**stars**</code> to colour them.
@@ -840,6 +841,11 @@ $('#out').addEventListener('click',e=>{const t=e.target.closest('button[data-m]'
  $('#undo span').textContent={up:'Card moved up.',down:'Card moved down.',dup:'Card duplicated.',del:'Card deleted.'}[m];$('#undo').hidden=false});
 $('#undo button').onclick=()=>{setSrc(before);$('#undo').hidden=true};
 $('#src').addEventListener('input',()=>{if($('#src').value!==after)$('#undo').hidden=true});
+const TPL={"Timeline": "# [Project name]: the story so far\n\n## [Start] – [End] | [Phase name]\n[Month] | [What happened]\n[Month] | [What changed]\n> **Key result**\n> [One number or finding]\n\n## [Next period] | [Next phase] | projected\n[Month] | [What is planned]", "Project update": "# [Project name]: [month] update\n\n## [Month] | Progress\nDone | [What was completed]\nNext | [What comes next]\nRisk | [What could delay it]\n> **Decision needed**\n> [The decision, and by when]", "Research findings": "# [Study title]\n\n## Method | What we did\nWho | [People or records studied]\nWhere | [Location]\nWhen | [Period]\n\n## Findings | What we found\n[First finding, with its number]\n[Second finding, with its number]\n> **Limitation**\n> [What these results cannot show]", "Comparison": "# [Topic]: before and after\n\n## [Period] | [What is compared]\nBefore | [Situation and number]\nAfter | [Situation and number]\n> **What changed**\n> [The difference, in one sentence]", "Announcement": "# [Headline]\n\n## [Date] | [Event or launch name]\nWhat | [One sentence]\nWhere | [Place or link]\nWho | [Who it is for]\n> **Take action**\n> [What to do, and by when]"};
+TPL.Example=SAMPLE;
+$('#tpl').onclick=e=>{const t=e.target.closest('button[data-t]');if(!t)return;const v=TPL[t.dataset.t],cur=$('#src').value;
+ if(cur.trim()&&cur!==v&&!confirm('Replace your current text with this template? Download a backup first if you need it.'))return;
+ setSrc(v);saveDraft()};
 const mq=matchMedia('(max-width:700px)'),place=()=>$(mq.matches?'#expbelow':'#expslot').appendChild($('#exp'));mq.addEventListener('change',place);place();
 loadSiteConfig();
 })();

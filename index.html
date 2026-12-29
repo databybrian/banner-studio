@@ -133,6 +133,11 @@ a.b{background:var(--g);color:var(--chip);border:0;border-radius:6px;padding:9px
 /* Shared Axorient shell. Cards (.xw) keep their own font and colours. */
 body{background:#000}
 .xw{font-family:"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+.xw .bh{padding:10px 16px}.xw .bh h2{font-size:calc(21px*var(--fs));line-height:1.2}.xw .when{font-size:calc(12px*var(--fs))}
+.xw .bb{padding:6px 16px 12px}.xw .ev{padding:8px 0;gap:10px;grid-template-columns:66px 1fr}.xw .ev.nd{grid-template-columns:1fr}.xw .d{font-size:calc(13px*var(--fs));line-height:1.6}.xw .ev p{line-height:1.4}
+.xw .key{margin:8px 0 0;padding:8px 14px;line-height:1.4}.xw .key b{font-size:calc(12px*var(--fs));letter-spacing:.06em}.xw .ft{padding:6px 16px}
+.xw .d{overflow-wrap:anywhere}
+.xw.ld .ev{grid-template-columns:86px 1fr}.xw.ld .ev.nd{grid-template-columns:1fr}
 .topbar,.wrap,.foot{font-family:Figtree,"Segoe UI",Helvetica,Arial,sans-serif}
 .topbar,.foot{background:linear-gradient(#2b1b4d,#140d26)}
 .topbar{border-bottom:1px solid #3b2f5e}
@@ -430,6 +435,7 @@ function makeNode(i,forced){
  let h='';
  if(i===0&&$('#hdr').checked&&title)h=`<div class="hdr"${solid?' style="border-radius:0"':''}><h2>${esc(title)}</h2></div>`;
  w.innerHTML=h+cardHTML(cards[i],ft?`<div class="ft">${esc(ft)}</div>`:'');
+ if([...w.querySelectorAll('.d')].some(d=>d.textContent.split(/\s+/).some(t=>t.length>8)))w.classList.add('ld');
  if(solid){const c=w.lastElementChild;c.style.borderRadius='0';c.style.border='0'}
  return w;
 }

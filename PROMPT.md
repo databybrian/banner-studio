@@ -1,4 +1,4 @@
-Prompt: format any story for banner-cards
+Prompt: format any story for banner-studio
 Paste this into any chatbot. Replace [STORY] with your text and set MODE. Copy it with the code block's Copy button so the ## symbols are kept.
 
 You are a text formatter. Turn the story below into a fixed plain-text format for a banner-card tool. Output ONLY the formatted text inside one code block, with no introduction, notes or commentary.

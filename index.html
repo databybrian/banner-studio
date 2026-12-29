@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Banner Studio</title>
-<link rel="icon" type="image/svg+xml" href="assets/images/banner-studio-favicon.svg">
+<link rel="icon" type="image/svg+xml" href="assets/images/banner-studio-favicon-small.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
 <meta name="theme-color" content="#2b1b4d">
@@ -13,15 +13,15 @@
 <meta property="og:site_name" content="Banner Studio">
 <meta property="og:title" content="Banner Studio: turn plain text into cards and slides">
 <meta property="og:description" content="Paste your text, pick a colour and export PNG, zip or an editable PowerPoint. Free, no sign-up, and your text never leaves your browser.">
-<meta property="og:url" content="https://databybrian.github.io/banner-cards/">
-<meta property="og:image" content="https://databybrian.github.io/banner-cards/og-image.png?v=2">
+<meta property="og:url" content="https://databybrian.github.io/banner-studio/">
+<meta property="og:image" content="https://databybrian.github.io/banner-studio/og-image.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Banner Studio, an Axorient product: turn plain text into cards and slides">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Banner Studio: turn plain text into cards and slides">
 <meta name="twitter:description" content="Paste your text and export PNG, zip or an editable PowerPoint. Free and private.">
-<meta name="twitter:image" content="https://databybrian.github.io/banner-cards/og-image.png?v=2">
+<meta name="twitter:image" content="https://databybrian.github.io/banner-studio/og-image.png?v=3">
 <style>
 :root{--g:#0d9488;--gt:rgba(13,148,136,.14);--chip:#fff;--warn:#f6c660;--fs:1;color-scheme:dark;--bg:#070c0e;--panel:#0f171a;--line:#1f2c32;--ink:#f2f2f2;--mute:#98a6ad;--plum:#2b122b;--plum-line:#442044;--teal-btn:#0d9488;--teal-btn-hov:#0f766e;--sub-surface:rgba(7,12,14,.55);--sub-surface-soft:rgba(7,12,14,.45)}
 :root[data-theme="light"]{color-scheme:light;--bg:#f8fafc;--panel:#ffffff;--line:#d6dde0;--ink:#111111;--mute:#555555;--sub-surface:#f1f5f9;--sub-surface-soft:#f8fafc}
@@ -166,18 +166,65 @@ h1.top{line-height:1.15}
 .sw{display:grid;grid-template-columns:repeat(6,40px)}
 .sw button{width:40px;height:40px}
 @media (max-width:700px){.ctl-grid,.ctl-opts{grid-template-columns:repeat(2,minmax(0,1fr))}.motto{display:none}}
+.brand{display:flex;align-items:center;gap:8px}.sep{width:1px;height:28px;background:#3b2f5e}
+.by{display:flex;align-items:center;gap:5px;font-size:10px;line-height:1.2;margin:0;padding:8px 0;white-space:nowrap}
+.topbar-in{flex-wrap:nowrap;gap:10px}.brand h1.top{font-size:18px;white-space:nowrap}
+.abtn{margin-left:auto;background:#0f766e;color:#fff;border-radius:99px;padding:0 14px;min-height:40px;display:flex;align-items:center;text-decoration:none;font-weight:600;font-size:14px}
+.motto{margin-left:auto}.motto+.abtn{margin-left:12px}
+@media(max-width:700px){.motto+.abtn{margin-left:auto}}
+.foot{text-align:center}.foot a{display:inline;color:#5eead4}
+body.ab .wrap{display:none}#about{scroll-margin-top:90px;max-width:760px;margin:0 auto;padding:16px;font-family:Figtree,sans-serif;color:#f1f5f9;line-height:1.55}
+#about h2,#about h3{font-family:Archivo,sans-serif;line-height:1.2}#about h2{font-size:28px;margin:4px 0 8px}#about h3{margin:28px 0 10px}
+#about a{color:#5eead4}#about .back{display:inline-block;padding:8px 0}
+.hero,.ex,.two>div,.ax,#about details{border:1px solid #3b2f5e;border-radius:12px;padding:12px 16px;background:#0b1113}
+.hero{background:linear-gradient(135deg,#2b1b4d,#140d26)}.hero p{margin:2px 0}.eye{color:#c9bdf0;font-size:13px;font-weight:600}
+.q{border-left:4px solid #f59e0b;padding:10px 14px;background:#0b1113;font-weight:600}
+#about ol{list-style:none;padding:0}#about li{display:flex;gap:12px;margin:12px 0}#about li p,.two p,.ax p{margin:0}
+.n{flex:none;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-weight:700}
+#about pre{white-space:pre-wrap;background:#000;padding:10px;border-radius:8px;font-size:13px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
+#about details{margin:8px 0}#about summary{min-height:32px;cursor:pointer;color:#5eead4;font-weight:600}
+.ax{display:flex;gap:14px;margin-top:28px}
+#about .step{display:flex;gap:12px;margin:16px 0}#about h4{margin:5px 0;font-size:17px}#about ul{padding-left:20px}#about #support a{display:inline-block;padding:10px 0}
+.brand .logo{width:44px;height:44px}
+@media(max-width:380px){.topbar-in{gap:6px;padding-left:10px;padding-right:10px}.brand{gap:6px}.brand .logo{width:36px;height:36px}.brand h1.top{font-size:16px}.sep{display:none}.abtn{padding:0 11px}}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="topbar-in">
-    <div class="brand">
-      <img class="logo" src="assets/images/banner-studio-favicon.svg" width="36" height="36" alt="">
-      <div><h1 class="top">Banner Studio</h1><a href="https://databybrian.github.io/axorient/" class="by">An Axorient product</a></div>
-    </div>
-    <span class="motto">Information, clearly presented.</span>
-  </div>
-</header>
+<header class="topbar"><div class="topbar-in">
+<div class="brand"><img class="logo" src="assets/images/banner-studio-favicon.svg" width="40" height="40" alt=""><h1 class="top">Banner Studio</h1><span class="sep"></span><a class="by" href="https://databybrian.github.io/axorient/"><img src="assets/images/axorient-mark.svg" width="22" height="22" alt=""><span>An Axorient<br>product</span></a></div>
+<span class="motto">Make information clear.</span><a class="abtn" id="abtn" href="#about">About</a></div></header>
+<main id="about" hidden><a class="back" href="#">‹ Back</a>
+<div class="hero"><p class="eye">About Banner Studio</p><h2>Make information clear.</h2><p>Banner Studio is a practical content-to-design tool that transforms structured text into clean, presentation-ready visual cards.</p></div>
+<p>It helps users turn information, updates, timelines, summaries and key messages into visual materials that can be shared digitally, included in presentations or used in reports and briefings.</p><p>Instead of having to design every card individually, users can organise their content in a simple text format and let Banner Studio arrange it into a consistent visual layout.</p>
+<p class="q">The aim is to make information easier to present, understand and share.</p>
+<h3>What it does</h3>
+<p>Banner Studio turns structured plain text into a series of visual cards.</p><p>Users can prepare their content, paste it into the editor, choose a visual format and customise the presentation using an accent colour and other available settings.</p><p>The application automatically arranges the content into individual cards, providing a consistent layout that can be exported as images or PowerPoint slides.</p><p>It is particularly useful for:</p>
+<ul><li>Turning project updates into visual summaries.</li><li>Presenting timelines and sequences of events.</li><li>Creating briefing and presentation materials.</li><li>Sharing research findings and key messages.</li><li>Preparing programme updates and progress highlights.</li><li>Communicating information through social and digital channels.</li></ul>
+<p>Whether the content is a short update or a longer sequence of events, Banner Studio provides a straightforward way to turn it into a visual presentation.</p>
+<h3>How to use Banner Studio</h3>
+<div class="step"><span class="n" style="background:#0d9488">1</span><div><h4>Prepare your content</h4><p>Start with the information you want to communicate.</p><p>Banner Studio uses a simple text-based format in which separate content blocks become individual cards. Headings, dates, highlighted information and selected emphasis can be used to organise the material.</p><p>You can write the content yourself or use the provided <a href="PROMPT.md">formatting prompt</a> to help structure a story before bringing it into the application.</p></div></div>
+<div class="step"><span class="n" style="background:#4c879e">2</span><div><h4>Choose a layout</h4><p>Select the format that best suits where the material will be used.</p><ul><li>Wide (16:9): Suitable for presentations and landscape visual materials.</li><li>Square (1:1): Useful for general-purpose digital sharing.</li><li>Story (9:16): Designed for vertical, mobile-first content.</li><li>Instagram (4:5): Suitable for portrait social media posts.</li></ul></div></div>
+<div class="step"><span class="n" style="background:#7c5cbf">3</span><div><h4>Customise the presentation</h4><p>Choose an accent colour and adjust the available presentation settings.</p><p>The live preview updates as you edit, allowing you to see how the cards will look before exporting them.</p><p>The intention is to provide enough flexibility to create materials that suit different communication needs while maintaining a consistent and readable design.</p></div></div>
+<div class="step"><span class="n" style="background:#f59e0b">4</span><div><h4>Export and share</h4><p>When the cards are ready, export them in the format that suits your intended use.</p><ul><li>Individual PNG images.</li><li>A ZIP file containing the complete set of cards.</li><li>Editable PowerPoint slides.</li><li>PDF slides.</li></ul><p>You can also copy or share images directly where your browser and device support those functions.</p></div></div>
+<h3>Design approach</h3>
+<p>Banner Studio is built around a simple principle:</p><p class="q">Good visual communication begins with well-organised information.</p>
+<p>A visually attractive design is not necessarily an effective one. Information must first be structured in a way that helps people identify the main message, understand supporting details and follow the intended sequence.</p><p>Banner Studio approaches this through three connected ideas.</p>
+<div class="step"><span class="n" style="background:#0d9488">1</span><div><h4>Structure</h4><p>Information is organised into clear sections and individual cards.</p><p>Headings, dates, supporting statements and highlighted points establish a visual hierarchy that helps users follow the content.</p></div></div>
+<div class="step"><span class="n" style="background:#4c879e">2</span><div><h4>Clarity</h4><p>Each card should communicate its message without unnecessary visual complexity.</p><p>Consistent spacing, readable typography and restrained use of colour help keep attention on the information itself.</p></div></div>
+<div class="step"><span class="n" style="background:#7c5cbf">3</span><div><h4>Practicality</h4><p>The same content can be presented in different formats and exported for different purposes.</p><p>Users can prepare information once and reuse it across digital sharing, presentations and other communication materials without having to recreate each design from scratch.</p><p>The objective is not to replace professional graphic design in every situation. It is to make the production of clear, consistent visual materials simpler and more accessible.</p></div></div>
+<h3>More about Banner Studio</h3>
+<details><summary>From text to visual communication</summary><p>Banner Studio is designed to bridge the gap between written information and visual presentation.</p><p>Many useful pieces of information already exist in text form: project updates, activity summaries, timelines, research findings, meeting notes and organisational communications.</p><p>However, turning that information into a presentable visual format can take time and often requires familiarity with design software.</p><p>Banner Studio provides a more direct process.</p><p>By separating content preparation from visual presentation, it allows users to focus first on what they want to communicate and then on how that information should appear.</p><p>This makes it useful for individuals, teams and organisations that regularly need to communicate structured information.</p></details>
+<details><summary>Privacy and how it works</summary><p>Banner Studio is designed to work directly in your browser.</p><ul><li>No account is required.</li><li>Your content is not uploaded to a server.</li><li>No tracking or analytics are built into the application.</li><li>The application does not depend on external content-delivery networks for its bundled libraries.</li><li>Card generation and image creation take place on your device.</li></ul><p>Your text stays in your browser rather than being sent to an external service for processing.</p><p>Some features, such as copying images or using your device’s share sheet, depend on browser and device support. Where these functions are unavailable, you can use the download options instead.</p></details>
+<details><summary>Our approach</summary><p>Banner Studio is guided by a few practical principles:</p><p><b>Content comes first.</b> The message should determine the design, not the other way around.</p><p><b>Clarity over decoration.</b> Visual elements should support understanding rather than compete with it.</p><p><b>Consistency matters.</b> Reusable formats make it easier to maintain a coherent presentation across multiple cards.</p><p><b>Make useful things easier.</b> Tools should reduce unnecessary work and help people focus on the task that matters.</p><p><b>Keep the process accessible.</b> Creating presentable visual materials should not require everyone to become a graphic designer.</p></details>
+<details><summary>Looking ahead</summary><p>Banner Studio will continue to evolve around the practical needs of people who work with information and communicate it visually.</p><p>Future development may explore additional layouts, more flexible content structures, improved presentation options and further ways to reuse and adapt visual materials.</p><p>The guiding objective will remain the same: make it easier to turn organised information into clear, useful communication.</p></details>
+<details><summary>Credits</summary><p>html2canvas, JSZip and PptxGenJS. Archivo and Figtree fonts under the SIL Open Font License.</p></details>
+<h3>The Axorient connection</h3>
+<p>Banner Studio is part of the Axorient portfolio of practical digital tools and intelligent solutions.</p><p>Axorient is built around three ideas:</p>
+<ul><li>Axis — establishing a reference point and a clear foundation.</li><li>Organization — bringing information and ideas into a coherent structure.</li><li>Orientation — providing perspective and helping people communicate with direction.</li></ul>
+<p>These ideas also inform the way Banner Studio works.</p><p>It gives information a structure, makes its presentation clearer and helps users prepare materials for a defined communication purpose.</p><p>While Benchmark Lab applies historical evidence to understand performance, Banner Studio applies information design to make content easier to communicate.</p><p>Both products reflect the same broader philosophy: organise information thoughtfully and turn it into something useful.</p>
+<div class="ax"><img src="assets/images/axorient-mark.svg" width="44" height="44" alt=""><div><b>An Axorient product</b><p>Structure. Direction. Practical solutions.</p><a href="https://databybrian.github.io/axorient/">Visit Axorient ›</a></div></div>
+<p id="support" hidden>Enjoying Banner Studio? <a id="kofi" target="_blank" rel="noopener noreferrer">Buy me a coffee</a></p></main>
 <div class="wrap">
 <p class="sub">Paste text, pick a colour, and the cards rebuild live. Export each card as a PNG, zip, PDF slides, or editable PowerPoint.</p>
 <div class="panel">
@@ -238,15 +285,7 @@ h1.top{line-height:1.15}
 <div id="page-title"></div>
 <div id="out"></div>
 </div>
-<footer class="foot">
-  <div class="foot-in">
-    <b><img class="logo" src="assets/images/banner-studio-favicon.svg" width="36" height="36" alt="">Banner Studio</b>
-    <i>Information, clearly presented.</i>
-    <a href="https://databybrian.github.io/axorient/">An Axorient product</a>
-    <a href="mailto:info.axorient@gmail.com">info.axorient@gmail.com</a>
-    <p id="support" hidden>Enjoying Banner Studio?<a id="kofi" target="_blank" rel="noopener noreferrer">Buy me a coffee</a></p>
-  </div>
-</footer>
+<footer class="foot">Banner Studio is an <a href="https://databybrian.github.io/axorient/">Axorient</a> product · Practical solutions · © 2026</footer>
 <script src="lib/html2canvas.min.js"></script>
 <script src="lib/jszip.min.js"></script>
 <script src="lib/pptxgenjs.min.js"></script>
@@ -733,5 +772,6 @@ render();
 loadSiteConfig();
 })();
 </script>
+<script>const ab=()=>{const o=location.hash==='#about';document.querySelector('#about').hidden=!o;document.body.classList.toggle('ab',o);document.querySelector('#abtn').hidden=o;scrollTo(0,0)};addEventListener('hashchange',ab);ab()</script>
 </body>
 </html>

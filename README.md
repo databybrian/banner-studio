@@ -1,6 +1,6 @@
 # Banner Studio
 
-*Make information clear.* An [Axorient](https://databybrian.github.io/axorient/) product.
+*Ideas into visuals.* An [Axorient](https://databybrian.github.io/axorient/) product.
 
 A static web app that turns formatted plain text into styled image cards. Export as PNG, zip, PDF or PowerPoint. No server, no accounts, no tracking. Text never leaves your browser.
 

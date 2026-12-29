@@ -188,14 +188,17 @@ body.ab .wrap{display:none}#about{scroll-margin-top:90px;max-width:760px;margin:
 #about .step{display:flex;gap:12px;margin:16px 0}#about h4{margin:5px 0;font-size:17px}#about ul{padding-left:20px}#about #support a{display:inline-block;padding:10px 0}
 .brand .logo{width:44px;height:44px}
 @media(max-width:380px){.topbar-in{gap:6px;padding-left:10px;padding-right:10px}.brand{gap:6px}.brand .logo{width:36px;height:36px}.brand h1.top{font-size:16px}.sep{display:none}.abtn{padding:0 11px}}
+.fold{border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0 12px}.fold summary{min-height:44px;line-height:44px;cursor:pointer;font-weight:600}.fold[open]{padding-bottom:12px}
+.save{font-size:12px;opacity:.75;margin:6px 0;min-height:1em}.proj{display:flex;flex-wrap:wrap;gap:8px}#expbelow #exp{margin:16px 0}
+@media(max-width:700px){#src{height:170px;min-height:0}}
 </style>
 </head>
 <body>
 <header class="topbar"><div class="topbar-in">
 <div class="brand"><img class="logo" src="assets/images/banner-studio-favicon.svg" width="40" height="40" alt=""><h1 class="top">Banner Studio</h1><span class="sep"></span><a class="by" href="https://databybrian.github.io/axorient/"><img src="assets/images/axorient-mark.svg" width="22" height="22" alt=""><span>An Axorient<br>product</span></a></div>
-<span class="motto">Make information clear.</span><a class="abtn" id="abtn" href="#about">About</a></div></header>
+<span class="motto">Ideas into visuals.</span><a class="abtn" id="abtn" href="#about">About</a></div></header>
 <main id="about" hidden><a class="back" href="#">‹ Back</a>
-<div class="hero"><p class="eye">About Banner Studio</p><h2>Make information clear.</h2><p>Banner Studio is a practical content-to-design tool that transforms structured text into clean, presentation-ready visual cards.</p></div>
+<div class="hero"><p class="eye">About Banner Studio</p><h2>Ideas into visuals.</h2><p>Banner Studio is a practical content-to-design tool that transforms structured text into clean, presentation-ready visual cards.</p></div>
 <p>It helps users turn information, updates, timelines, summaries and key messages into visual materials that can be shared digitally, included in presentations or used in reports and briefings.</p><p>Instead of having to design every card individually, users can organise their content in a simple text format and let Banner Studio arrange it into a consistent visual layout.</p>
 <p class="q">The aim is to make information easier to present, understand and share.</p>
 <h3>What it does</h3>
@@ -230,10 +233,14 @@ body.ab .wrap{display:none}#about{scroll-margin-top:90px;max-width:760px;margin:
 <div class="panel">
 <textarea id="src" spellcheck="false" aria-label="Formatted text"></textarea>
 
+<div class="save" id="st" role="status"></div>
+<details class="fold"><summary>Format guide</summary>
 <div class="ctl-hint-box">
   <code># Title</code> makes the heading. A blank line starts a new card. For a timeline card, start with <code>## Dates | Title</code> (add <code>| projected</code> for a dashed card), then lines like <code>Nov 11 | what happened</code>. Lines starting <code>&gt;</code> make a highlight box. Without <code>##</code>, the block is a plain card; wrap words in <code>**stars**</code> to colour them.
 </div>
 
+</details>
+<details class="fold"><summary>Size and footer</summary>
 <div class="ctl-grid">
   <label class="ctl-field">Size
     <select id="size">
@@ -251,6 +258,8 @@ body.ab .wrap{display:none}#about{scroll-margin-top:90px;max-width:760px;margin:
   </label>
 </div>
 
+</details>
+<details class="fold"><summary>Colour and style</summary>
 <div class="ctl-accent-row">
   <div class="ctl-accent-input">
     <span class="ctl-accent-dot" aria-hidden="true"></span>
@@ -271,6 +280,9 @@ body.ab .wrap{display:none}#about{scroll-margin-top:90px;max-width:760px;margin:
   </label>
 </div>
 
+</details>
+<details class="fold"><summary>Project</summary><div class="proj"><button class="b alt" id="new">New</button><button class="b alt" id="bk">Download backup</button><button class="b alt" id="op">Open backup</button><input type="file" id="file" accept=".json" hidden></div><p class="ctl-export-note">Your draft is saved only in this browser.</p></details>
+<div id="expslot"><div id="exp">
 <div class="ctl-actions">
   <button class="b primary" id="all">Save all (zip)</button>
   <button class="b primary" id="ppte">PowerPoint (editable)</button>
@@ -280,10 +292,12 @@ body.ab .wrap{display:none}#about{scroll-margin-top:90px;max-width:760px;margin:
 </div>
 
 <p class="ctl-export-note">Exports: Wide 3x = 1920×1080, Square 3x = 1080×1080, Story 3x = 1080×1920, Instagram 4:5 3x = 1080×1350. Text shrinks automatically so every card keeps its exact size. The editable PowerPoint and PDF slides are always 16:9.</p>
+</div></div>
 </div>
 <div id="msg" role="status" aria-live="polite"></div>
 <div id="page-title"></div>
 <div id="out"></div>
+<div id="expbelow"></div>
 </div>
 <footer class="foot">Banner Studio is an <a href="https://databybrian.github.io/axorient/">Axorient</a> product · Practical solutions · © 2026</footer>
 <script src="lib/html2canvas.min.js"></script>
@@ -769,6 +783,23 @@ $('#cn').value=initAccent;
 setAccent(initAccent);
 updatePalette();
 render();
+const KEY='banner-studio-draft',IDS=['src','size','q','ft','solid','hdr','theme','cn','fs'];
+const state=()=>Object.fromEntries(IDS.map(i=>{const e=$('#'+i);return[i,e.type==='checkbox'?e.checked:e.value]}));
+let timer;
+function saveDraft(){clearTimeout(timer);timer=null;try{localStorage.setItem(KEY,JSON.stringify(state()));$('#st').textContent='Saved in this browser'}catch(e){$('#st').textContent='Could not save. Download a backup.'}}
+function touch(){$('#st').textContent='Saving…';clearTimeout(timer);timer=setTimeout(saveDraft,400)}
+function apply(d){if(!d||typeof d.src!=='string')throw 0;
+ IDS.forEach(i=>{const e=$('#'+i);if(!(i in d))return;if(e.type==='checkbox')e.checked=!!d[i];else{const old=e.value;e.value=d[i];if(e.tagName==='SELECT'&&e.selectedIndex<0)e.value=old}});
+ setTheme($('#theme').value);const h=toHex($('#cn').value.trim());if(h)setAccent(h);updatePalette();$('#fsv').textContent=$('#fs').value+'%';render()}
+const panel=$('#src').closest('.panel');
+['input','change','click'].forEach(t=>panel.addEventListener(t,e=>{if(e.target.id!=='file'&&!e.target.closest('.proj,#exp,summary')&&(t!=='click'||e.target.closest('#sw button')))touch()}));
+addEventListener('pagehide',()=>{if(timer)saveDraft()});
+$('#new').onclick=()=>{if(confirm('Clear the current text? Download a backup first if you need it.')){$('#src').value='';$('#ft').value='';render();saveDraft()}};
+$('#bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state())],{type:'application/json'}));a.download='banner-studio-project.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$('#op').onclick=()=>$('#file').click();
+$('#file').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;try{const d=JSON.parse(await file.text());if(!confirm('Replace the current work with this backup?'))return;apply(d);saveDraft()}catch(x){$('#st').textContent='That file is not a Banner Studio backup.'}};
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d){apply(d);$('#st').textContent='Draft restored'}}catch(e){$('#st').textContent='Saved draft could not be read.'}
+const mq=matchMedia('(max-width:700px)'),place=()=>$(mq.matches?'#expbelow':'#expslot').appendChild($('#exp'));mq.addEventListener('change',place);place();
 loadSiteConfig();
 })();
 </script>

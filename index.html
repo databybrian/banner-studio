@@ -198,6 +198,7 @@ body.ab .wrap{display:none}#about{scroll-margin-top:90px;max-width:760px;margin:
 @media(max-width:700px){#src{height:170px;min-height:0}}
 .warn,#attn{border:1px dashed #d8a31a;border-radius:10px;padding:8px 12px;font-size:13px}#attn{display:block;width:100%;min-height:44px;margin:8px 0;background:none;color:inherit;cursor:pointer}#attn[hidden]{display:none}.pv{cursor:zoom-in}
 #view{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column;padding:12px;gap:12px}#view[hidden]{display:none}#vbox{flex:1;min-height:0;position:relative;overflow:hidden}#vbox>*{position:absolute;transform-origin:top left}.vbar{display:flex;gap:12px;align-items:center;justify-content:center;color:#fff}
+.edit{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.edit button{min-height:40px;padding:6px 12px;font-size:13px}.edit button:disabled{opacity:.35}#undo{position:sticky;bottom:8px;z-index:20;background:#1d1336;color:#fff;border-radius:10px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center}#undo[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -304,6 +305,7 @@ body.ab .wrap{display:none}#about{scroll-margin-top:90px;max-width:760px;margin:
 <div id="msg" role="status" aria-live="polite"></div>
 <div id="page-title"></div>
 <button id="attn" type="button" hidden></button>
+<div id="undo" role="status" hidden><span></span> <button class="b alt" type="button">Undo</button></div>
 <div id="out"></div>
 <div id="expbelow"></div>
 <div id="view" role="dialog" aria-modal="true" aria-label="Card preview" hidden><div id="vbox"></div><div class="vbar"><button class="b alt" id="vprev" aria-label="Previous card">‹</button><span id="vn"></span><button class="b alt" id="vnext" aria-label="Next card">›</button><button class="b" id="vclose">Close</button></div></div>
@@ -468,6 +470,7 @@ function render(){queueMicrotask(attention);
   item.appendChild(pv);
   item.insertAdjacentHTML('beforeend','<div class="tools"><button class="b" data-a="s">Save PNG</button><button class="b alt" data-a="c">Copy / share</button></div>');
   if(cut||k<0.795){item.classList.add('flag');item.insertAdjacentHTML('beforeend',`<p class="warn">${cut?'<b>Text cut off:</b> split this card before exporting.':`<b>Small text:</b> shrunk to ${Math.round(k*100)}% to fit. Shorten or split this card.`}</p>`)}
+  item.insertAdjacentHTML('beforeend',`<div class="edit">${[['up','↑ Up',i===0],['down','↓ Down',i===cards.length-1],['dup','Duplicate'],['del','Delete']].map(([m,l,off])=>`<button class="b alt" data-m="${m}" data-i="${i}"${off?' disabled':''}>${l}</button>`).join('')}</div>`);
   out.appendChild(item);
  });
  layout();
@@ -825,6 +828,18 @@ addEventListener('keydown',e=>{if($('#view').hidden)return;if(e.key==='Escape')s
 addEventListener('resize',()=>{if(!$('#view').hidden)show(vi)});
 $('#vbox').addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});$('#vbox').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)show(vi+(d<0?1:-1))});
 let at=0;$('#attn').onclick=()=>{const f=document.querySelectorAll('#out .flag');f[at++%f.length].scrollIntoView({behavior:'smooth',block:'center'})};
+function split(text){const head=[],blocks=[];let b=null;
+ for(const raw of text.replace(/\r/g,'').split('\n')){const l=raw.trim();if(!l){b=null;continue}if(/^#\s/.test(l)){head.push(raw);b=null;continue}if(l.startsWith('##')||!b)blocks.push(b=[]);b.push(raw)}
+ return{head,blocks:blocks.map(x=>x.join('\n'))}}
+let before=null,after=null;
+function setSrc(v){const e=$('#src');e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}
+$('#out').addEventListener('click',e=>{const t=e.target.closest('button[data-m]');if(!t)return;const{head,blocks}=split($('#src').value),i=+t.dataset.i,m=t.dataset.m;
+ if(blocks.length!==cards.length){$('#st').textContent='Separate cards with a blank line to use card controls.';alert($('#st').textContent);return}
+ if(m==='del')blocks.splice(i,1);else if(m==='dup')blocks.splice(i,0,blocks[i]);else{const j=i+(m==='up'?-1:1);[blocks[i],blocks[j]]=[blocks[j],blocks[i]]}
+ before=$('#src').value;after=[...head,...blocks].join('\n\n');setSrc(after);
+ $('#undo span').textContent={up:'Card moved up.',down:'Card moved down.',dup:'Card duplicated.',del:'Card deleted.'}[m];$('#undo').hidden=false});
+$('#undo button').onclick=()=>{setSrc(before);$('#undo').hidden=true};
+$('#src').addEventListener('input',()=>{if($('#src').value!==after)$('#undo').hidden=true});
 const mq=matchMedia('(max-width:700px)'),place=()=>$(mq.matches?'#expbelow':'#expslot').appendChild($('#exp'));mq.addEventListener('change',place);place();
 loadSiteConfig();
 })();

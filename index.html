@@ -191,6 +191,8 @@ body.ab .wrap{display:none}#about{scroll-margin-top:90px;max-width:760px;margin:
 .fold{border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0 12px}.fold summary{min-height:44px;line-height:44px;cursor:pointer;font-weight:600}.fold[open]{padding-bottom:12px}
 .save{font-size:12px;opacity:.75;margin:6px 0;min-height:1em}.proj{display:flex;flex-wrap:wrap;gap:8px}#expbelow #exp{margin:16px 0}
 @media(max-width:700px){#src{height:170px;min-height:0}}
+.warn,#attn{border:1px dashed #d8a31a;border-radius:10px;padding:8px 12px;font-size:13px}#attn{display:block;width:100%;min-height:44px;margin:8px 0;background:none;color:inherit;cursor:pointer}#attn[hidden]{display:none}.pv{cursor:zoom-in}
+#view{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column;padding:12px;gap:12px}#view[hidden]{display:none}#vbox{flex:1;min-height:0;position:relative;overflow:hidden}#vbox>*{position:absolute;transform-origin:top left}.vbar{display:flex;gap:12px;align-items:center;justify-content:center;color:#fff}
 </style>
 </head>
 <body>
@@ -296,8 +298,10 @@ body.ab .wrap{display:none}#about{scroll-margin-top:90px;max-width:760px;margin:
 </div>
 <div id="msg" role="status" aria-live="polite"></div>
 <div id="page-title"></div>
+<button id="attn" type="button" hidden></button>
 <div id="out"></div>
 <div id="expbelow"></div>
+<div id="view" role="dialog" aria-modal="true" aria-label="Card preview" hidden><div id="vbox"></div><div class="vbar"><button class="b alt" id="vprev" aria-label="Previous card">‹</button><span id="vn"></span><button class="b alt" id="vnext" aria-label="Next card">›</button><button class="b" id="vclose">Close</button></div></div>
 </div>
 <footer class="foot">Banner Studio is an <a href="https://databybrian.github.io/axorient/">Axorient</a> product · Practical solutions · © 2026</footer>
 <script src="lib/html2canvas.min.js"></script>
@@ -444,16 +448,20 @@ function layout(){
  const P=PRE[$('#size').value];
  document.querySelectorAll('.pv').forEach(pv=>{const n=pv.firstElementChild,k=Math.min(1,pv.clientWidth/P.w);n.style.transform=`scale(${k})`;n.style.transformOrigin='top left';pv.style.height=(P.h*k)+'px'});
 }
-function render(){
+function attention(){const n=document.querySelectorAll('#out .flag').length,b=$('#attn');b.hidden=!n;b.textContent=n+(n===1?' card needs':' cards need')+' attention'}
+function render(){queueMicrotask(attention);
  const r=parse($('#src').value);title=r.title;cards=r.cards;
  $('#page-title').innerHTML=title?`<div class="hdr"><h2>${esc(title)}</h2></div>`:'';
  const out=$('#out');out.innerHTML='';
  cards.forEach((c,i)=>{
   const item=document.createElement('div');item.className='item';
   const pv=document.createElement('div');pv.className='pv';
-  const n=makeNode(i);stage.appendChild(n);fit(n);pv.appendChild(n);
+  const n=makeNode(i);stage.appendChild(n);fit(n);
+  const c2=n.lastElementChild,k=(+n.style.getPropertyValue('--fs'))/(+$('#fs').value/100),cut=c2.scrollHeight>c2.clientHeight+1||n.scrollHeight>n.clientHeight+1;pv.appendChild(n);
+  pv.tabIndex=0;pv.setAttribute('role','button');pv.setAttribute('aria-label','Open card '+(i+1)+' full screen');
   item.appendChild(pv);
   item.insertAdjacentHTML('beforeend','<div class="tools"><button class="b" data-a="s">Save PNG</button><button class="b alt" data-a="c">Copy / share</button></div>');
+  if(cut||k<0.795){item.classList.add('flag');item.insertAdjacentHTML('beforeend',`<p class="warn">${cut?'<b>Text cut off:</b> split this card before exporting.':`<b>Small text:</b> shrunk to ${Math.round(k*100)}% to fit. Shorten or split this card.`}</p>`)}
   out.appendChild(item);
  });
  layout();
@@ -799,6 +807,18 @@ $('#bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjec
 $('#op').onclick=()=>$('#file').click();
 $('#file').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;try{const d=JSON.parse(await file.text());if(!confirm('Replace the current work with this backup?'))return;apply(d);saveDraft()}catch(x){$('#st').textContent='That file is not a Banner Studio backup.'}};
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d){apply(d);$('#st').textContent='Draft restored'}}catch(e){$('#st').textContent='Saved draft could not be read.'}
+let vi=0,x0=null;
+const all=()=>[...document.querySelectorAll('#out .pv>*')];
+function show(i){const a=all();if(!a.length)return;vi=(i+a.length)%a.length;const n=a[vi].cloneNode(true),box=$('#vbox'),P=PRE[$('#size').value];$('#view').hidden=false;document.body.style.overflow='hidden';
+ const k=Math.min(box.clientWidth/P.w,box.clientHeight/P.h);n.style.transform=`scale(${k})`;n.style.left=(box.clientWidth-P.w*k)/2+'px';n.style.top=(box.clientHeight-P.h*k)/2+'px';box.replaceChildren(n);$('#vn').textContent=(vi+1)+' of '+a.length}
+function shut(){$('#view').hidden=true;document.body.style.overflow='';$('#vbox').replaceChildren()}
+const open1=e=>{const pv=e.target.closest('.pv');if(pv){show(all().indexOf(pv.firstElementChild));$('#vclose').focus()}};
+$('#out').addEventListener('click',open1);$('#out').addEventListener('keydown',e=>{if(e.key==='Enter')open1(e)});
+$('#vprev').onclick=()=>show(vi-1);$('#vnext').onclick=()=>show(vi+1);$('#vclose').onclick=shut;
+addEventListener('keydown',e=>{if($('#view').hidden)return;if(e.key==='Escape')shut();if(e.key==='ArrowLeft')show(vi-1);if(e.key==='ArrowRight')show(vi+1)});
+addEventListener('resize',()=>{if(!$('#view').hidden)show(vi)});
+$('#vbox').addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});$('#vbox').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)show(vi+(d<0?1:-1))});
+let at=0;$('#attn').onclick=()=>{const f=document.querySelectorAll('#out .flag');f[at++%f.length].scrollIntoView({behavior:'smooth',block:'center'})};
 const mq=matchMedia('(max-width:700px)'),place=()=>$(mq.matches?'#expbelow':'#expslot').appendChild($('#exp'));mq.addEventListener('change',place);place();
 loadSiteConfig();
 })();

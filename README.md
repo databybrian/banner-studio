@@ -1,6 +1,8 @@
 # Banner Studio
 
-A static web app that turns formatted plain text into styled image cards. Export as PNG, zip, or PowerPoint. No server, no accounts, no tracking. Text never leaves your browser.
+*Information, clearly presented.* An [Axorient](https://databybrian.github.io/axorient/) product.
+
+A static web app that turns formatted plain text into styled image cards. Export as PNG, zip, PDF or PowerPoint. No server, no accounts, no tracking. Text never leaves your browser.
 
 Live demo: https://databybrian.github.io/banner-cards/
 
@@ -17,7 +19,7 @@ Live demo: https://databybrian.github.io/banner-cards/
 - **Exports**:
   - PNG per card, or a zip of all cards (2x or 3x)
   - **PowerPoint (editable)**: real text boxes and shapes, always 16:9, with a title slide and your original text in the speaker notes
-  - **PowerPoint (images)**: one picture per slide, in the card's own shape
+  - **PDF slides**: one 16:9 page per card
 - **Slide theme**: dark (matches the cards) or light
 - **Extras**: optional footer for a source or handle, a text-size slider, a solid-background option, and an option to put the title on the first PNG
 - **Copy / Share**: clipboard or your device's share sheet, with a fallback to download
@@ -78,7 +80,8 @@ If a block has three or more lines that all contain `|` and no `##` line, the fi
 | File | Purpose |
 | --- | --- |
 | `index.html` | The whole app |
-| `lib/` | html2canvas, JSZip and PptxGenJS, bundled |
+| `lib/` | html2canvas, JSZip, PptxGenJS and the page fonts (SIL OFL), bundled |
+| `assets/images/` | Logo, favicons and lockups |
 | `PROMPT.md` | The chatbot prompt for formatting stories |
 | `sample.txt` | A ready example to paste in |
 | `examples/` | A sample PNG and PowerPoint made from `sample.txt` |

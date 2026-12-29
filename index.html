@@ -5,20 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Banner Studio</title>
 <link rel="icon" type="image/svg+xml" href="assets/images/banner-studio-favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+<meta name="theme-color" content="#2b1b4d">
 <meta name="description" content="Paste plain text and get styled cards. Export PNG, zip or an editable PowerPoint. Free, no sign-up, runs in your browser.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Banner Studio">
 <meta property="og:title" content="Banner Studio: turn plain text into cards and slides">
 <meta property="og:description" content="Paste your text, pick a colour and export PNG, zip or an editable PowerPoint. Free, no sign-up, and your text never leaves your browser.">
 <meta property="og:url" content="https://databybrian.github.io/banner-cards/">
-<meta property="og:image" content="https://databybrian.github.io/banner-cards/og-image.png">
+<meta property="og:image" content="https://databybrian.github.io/banner-cards/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Banner Studio showing a styled timeline card made from plain text">
+<meta property="og:image:alt" content="Banner Studio, an Axorient product: turn plain text into cards and slides">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Banner Studio: turn plain text into cards and slides">
 <meta name="twitter:description" content="Paste your text and export PNG, zip or an editable PowerPoint. Free and private.">
-<meta name="twitter:image" content="https://databybrian.github.io/banner-cards/og-image.png">
+<meta name="twitter:image" content="https://databybrian.github.io/banner-cards/og-image.png?v=2">
 <style>
 :root{--g:#0d9488;--gt:rgba(13,148,136,.14);--chip:#fff;--warn:#f6c660;--fs:1;color-scheme:dark;--bg:#070c0e;--panel:#0f171a;--line:#1f2c32;--ink:#f2f2f2;--mute:#98a6ad;--plum:#2b122b;--plum-line:#442044;--teal-btn:#0d9488;--teal-btn-hov:#0f766e;--sub-surface:rgba(7,12,14,.55);--sub-surface-soft:rgba(7,12,14,.45)}
 :root[data-theme="light"]{color-scheme:light;--bg:#f8fafc;--panel:#ffffff;--line:#d6dde0;--ink:#111111;--mute:#555555;--sub-surface:#f1f5f9;--sub-surface-soft:#f8fafc}
@@ -35,11 +38,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",Hel
 h1.top{margin:0;font-size:20px;font-weight:700;letter-spacing:-0.01em;color:#ffffff;white-space:nowrap}
 .brand-sep{color:rgba(255,255,255,.35);font-size:14px}
 .brand-sub{color:rgba(255,255,255,.78);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* Ko-fi support button */
-.kbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 12px;border-radius:7px;background:#f5c518;color:#171717;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}
-.kbtn:hover{background:#eab308}
-.kbtn[hidden]{display:none}
-.kext{width:14px;height:14px;flex-shrink:0}
 /* Main container */
 .wrap{max-width:760px;margin:0 auto;padding:22px 16px 48px}
 .sub{margin:0 0 18px;color:var(--mute);font-size:15px;line-height:1.55}
@@ -129,21 +127,55 @@ a.b{background:var(--g);color:var(--chip);border:0;border-radius:6px;padding:9px
   .brand-sep,.brand-sub{display:none}
   .topbar-in{padding:10px 14px}
 }
+@font-face{font-family:Archivo;src:url(lib/fonts/archivo-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Figtree;src:url(lib/fonts/figtree-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Figtree;src:url(lib/fonts/figtree-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+/* Shared Axorient shell. Cards (.xw) keep their own font and colours. */
+body{background:#000}
+.xw{font-family:"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+.topbar,.wrap,.foot{font-family:Figtree,"Segoe UI",Helvetica,Arial,sans-serif}
+.topbar,.foot{background:linear-gradient(#2b1b4d,#140d26)}
+.topbar{border-bottom:1px solid #3b2f5e}
+.foot{border-top:1px solid #3b2f5e;padding:24px 16px calc(24px + env(safe-area-inset-bottom,0px));color:#c9bdf0;font-size:14px}
+.topbar-in,.foot-in{max-width:760px;margin:0 auto}
+.brand{flex-wrap:nowrap}
+.logo{width:36px;height:36px;flex:none}
+h1.top,.foot b{font-family:Archivo,"Segoe UI",sans-serif}
+h1.top{line-height:1.15}
+.by{display:inline-block;color:#c9bdf0;font-size:12px;line-height:1.4;padding:12px 0;margin:-10px 0 -12px;text-decoration:none}
+.motto{color:#c9bdf0;font-size:13px;font-style:italic;margin-left:auto}
+.foot-in{display:flex;flex-direction:column;align-items:flex-start}
+.foot b{display:flex;align-items:center;gap:10px;color:#fff;font-size:18px}
+.foot i{margin:6px 0}
+.foot a{color:#c9bdf0;display:inline-flex;align-items:center;min-height:40px}
+.foot p{margin:8px 0 0;padding-top:8px;border-top:1px solid #3b2f5e;align-self:stretch}
+.foot p a{color:#5eead4;margin-left:6px}
+.sub{color:#94a3b8}
+.wrap>.panel{color-scheme:dark;--bg:#000;--panel:#0b1113;--line:#3b2f5e;--ink:#f1f5f9;--mute:#94a3b8;--sub-surface:#05080a;--sub-surface-soft:#05080a;color:var(--ink)}
+.wrap button.b{min-height:44px;font-family:inherit}
+.wrap button.b.primary,.wrap .tools button[data-a=s]{background:#0f766e;color:#fff}
+.tools button.b.alt{color:#f1f5f9;border-color:#3b2f5e}
+.ctl-field input,.ctl-field select{min-height:44px}
+.ctl-grid{grid-template-columns:190px 104px minmax(0,1fr)}
+.ctl-opts{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ctl-field,.ctl-slider-wrap{min-width:0}
+.ctl-opts input[type=range]{height:40px}
+.ctl-chk{white-space:normal;min-height:44px}
+.ctl-accent-input{min-height:44px}
+.ctl-accent-input input{height:40px}
+.sw{display:grid;grid-template-columns:repeat(6,40px)}
+.sw button{width:40px;height:40px}
+@media (max-width:700px){.ctl-grid,.ctl-opts{grid-template-columns:repeat(2,minmax(0,1fr))}.motto{display:none}}
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="topbar-in">
     <div class="brand">
-      <span class="brand-mark" aria-hidden="true">★</span>
-      <h1 class="top">Banner Studio</h1>
+      <img class="logo" src="assets/images/banner-studio-favicon.svg" width="36" height="36" alt="">
+      <div><h1 class="top">Banner Studio</h1><a href="https://databybrian.github.io/axorient/" class="by">An Axorient product</a></div>
     </div>
-    <a class="kbtn" id="support-top" target="_blank" rel="noopener noreferrer" hidden>
-      Buy me a coffee
-      <svg class="kext" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </a>
+    <span class="motto">Information, clearly presented.</span>
   </div>
 </header>
 <div class="wrap">
@@ -206,6 +238,15 @@ a.b{background:var(--g);color:var(--chip);border:0;border-radius:6px;padding:9px
 <div id="page-title"></div>
 <div id="out"></div>
 </div>
+<footer class="foot">
+  <div class="foot-in">
+    <b><img class="logo" src="assets/images/banner-studio-favicon.svg" width="36" height="36" alt="">Banner Studio</b>
+    <i>Information, clearly presented.</i>
+    <a href="https://databybrian.github.io/axorient/">An Axorient product</a>
+    <a href="mailto:info.axorient@gmail.com">info.axorient@gmail.com</a>
+    <p id="support" hidden>Enjoying Banner Studio?<a id="kofi" target="_blank" rel="noopener noreferrer">Buy me a coffee</a></p>
+  </div>
+</footer>
 <script src="lib/html2canvas.min.js"></script>
 <script src="lib/jszip.min.js"></script>
 <script src="lib/pptxgenjs.min.js"></script>
@@ -267,14 +308,10 @@ async function loadSiteConfig(){
     const r=await fetch('config/site.json',{cache:'no-cache'});
     if(!r.ok)return;
     const site=await r.json();
-    const supportTop=$('#support-top');
     if(site&&typeof site.kofi_url==='string'&&/^https:\/\/ko-fi\.com\/[A-Za-z0-9_-]+\/?$/.test(site.kofi_url.trim())){
       SUPPORT=site.kofi_url.trim();
-      supportTop.hidden=true;  // Hide
-      supportTop.href=SUPPORT;
-      supportTop.hidden=false; // Show
-    }else{
-      supportTop.hidden=true;
+      $('#kofi').href=SUPPORT;
+      $('#support').hidden=false;
     }
   }catch(_){}
 }
@@ -385,11 +422,11 @@ async function snapTitle(){
 function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)}
 const slug=()=>(title||'banner').replace(/[^a-z0-9]+/gi,'_').replace(/^_|_$/g,'')||'banner';
 const nm=i=>`card-${String(i+1).padStart(2,'0')}.png`;
-async function save(i){say('Preparing…');try{download(await snap(i),nm(i));say(`Saved card ${i+1}.`)}catch(e){say('Couldn’t save: '+e.message)}}
+async function save(i){say('Preparing…');try{download(await snap(i),nm(i));say(`Saved card ${i+1}.`);return true}catch(e){say('Couldn’t save: '+e.message);return false}}
 async function copy(i){
  try{await navigator.clipboard.write([new ClipboardItem({'image/png':snap(i)})]);say(`Copied card ${i+1}.`);return}catch(e){}
  try{const f=new File([await snap(i)],nm(i),{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});say(`Shared card ${i+1}.`);return}}catch(e){if(e&&e.name==='AbortError'){say('Cancelled.');return}}
- say('Copy and share aren’t available here, so the PNG was saved instead.');await save(i);
+ if(await save(i))say('Copy and share aren’t available here, so the PNG was saved instead.');
 }
 async function allBlobs(){const b=[];for(let i=0;i<cards.length;i++){say(`Rendering ${i+1} of ${cards.length}…`);b.push(await snap(i))}return b}
 async function saveAll(){
@@ -602,6 +639,15 @@ function addSlideFor(p,c,t,A,ft,SW){
  }
  s.addNotes((c.raw||[]).join('\n'));
 }
+// PptxGenJS repeats <a:pPr> before later runs, which is invalid XML and drops the bullets
+async function cleanPptx(blob){
+ const z=await JSZip.loadAsync(blob);
+ for(const n of Object.keys(z.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n))){
+  const x=await z.file(n).async('string');
+  z.file(n,x.replace(/<\/a:r><a:pPr(?:[^>]*\/>|[^>]*>[\s\S]*?<\/a:pPr>)/g,'</a:r>'));
+ }
+ return z.generateAsync({type:'blob',compression:'DEFLATE',mimeType:'application/vnd.openxmlformats-officedocument.presentationml.presentation'});
+}
 async function saveEditable(){
  if(!cards.length)return say('Nothing to export yet.');
  try{
@@ -614,7 +660,7 @@ async function saveEditable(){
    if(ft)s.addText(ft,{x:.8,y:6.55,w:SW-.6,h:.35,fontFace:FONT,fontSize:11,color:t.mute,align:'right',margin:0});
    s.addNotes('# '+title)}
   cards.forEach(c=>addSlideFor(p,c,t,A,ft,SW));
-  await p.writeFile({fileName:slug()+'.pptx'});say('Saved editable PowerPoint ('+(cards.length+(title?1:0))+' slides).');
+  download(await cleanPptx(await p.write({outputType:'blob'})),slug()+'.pptx');say('Saved editable PowerPoint ('+(cards.length+(title?1:0))+' slides).');
  }catch(e){say('PowerPoint failed: '+e.message)}
 }
 async function shareAll(){

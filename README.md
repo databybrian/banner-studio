@@ -1,10 +1,10 @@
 # Banner Studio
 
-*Ideas into visuals.* An [Axorient](https://databybrian.github.io/axorient/) product.
+*Ideas into visuals.* An [Axorient](https://axorient.co.ke/) product.
 
 A static web app that turns formatted plain text into styled image cards. Export as PNG, zip, PDF or PowerPoint. No server, no accounts, no tracking. Text never leaves your browser.
 
-Live demo: https://databybrian.github.io/banner-studio/
+Live demo: https://studio.axorient.co.ke/
 
 ![Sample card made with Banner Studio](examples/sample-card.png)
 
@@ -27,7 +27,7 @@ Live demo: https://databybrian.github.io/banner-studio/
 
 ## Try it in one minute
 
-1. Open the [live demo](https://databybrian.github.io/banner-studio/).
+1. Open the [live demo](https://studio.axorient.co.ke/).
 2. Copy the contents of [`sample.txt`](sample.txt) and paste them into the box.
 3. Pick an accent colour and a size.
 4. Save a PNG, a zip, or a PowerPoint.

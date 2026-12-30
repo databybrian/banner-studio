@@ -195,19 +195,32 @@ body.ab .wrap{display:none}#about{scroll-margin-top:90px;max-width:760px;margin:
 .brand .logo{width:44px;height:44px}
 @media(max-width:380px){.topbar-in{gap:6px;padding-left:10px;padding-right:10px}.brand{gap:6px}.brand .logo{width:36px;height:36px}.brand h1.top{font-size:16px}.sep{display:none}.abtn{padding:0 11px}}
 .fold{border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0 12px}.fold summary{min-height:44px;line-height:44px;cursor:pointer;font-weight:600}.fold[open]{padding-bottom:12px}
-.save{font-size:12px;opacity:.75;margin:6px 0;min-height:1em}.proj{display:flex;flex-wrap:wrap;gap:8px}#expbelow #exp{margin:16px 0}
+.save{font-size:12px;opacity:.75;margin:6px 0;min-height:1em}.btnrow{display:flex;flex-wrap:wrap;gap:8px}#expbelow #exp{margin:16px 0}
 @media(max-width:700px){#src{height:170px;min-height:0}}
 .warn,#attn{border:1px dashed #d8a31a;border-radius:10px;padding:8px 12px;font-size:13px}#attn{display:block;width:100%;min-height:44px;margin:8px 0;background:none;color:inherit;cursor:pointer}#attn[hidden]{display:none}.pv{cursor:zoom-in}
 #view{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column;padding:12px;gap:12px}#view[hidden]{display:none}#vbox{flex:1;min-height:0;position:relative;overflow:hidden}#vbox>*{position:absolute;transform-origin:top left}.vbar{display:flex;gap:12px;align-items:center;justify-content:center;color:#fff}
 .edit{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.edit button{min-height:40px;padding:6px 12px;font-size:13px}.edit button:disabled{opacity:.35}#undo{position:sticky;bottom:8px;z-index:20;background:#1d1336;color:#fff;border-radius:10px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center}#undo[hidden]{display:none}
-.ins{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:0 0 6px;font-size:13px}
-.wrap .ins button.b.alt{border-color:#d8a31a;padding:8px 7px;font-size:13px}
 .cnav{position:sticky;top:var(--hh,0px);z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 0;background:#000}
 .cnav[hidden]{display:none}
 .wrap .cnav button.b.alt{flex:none;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f1f5f9;border-color:#3b2f5e}
 .wrap .cnav button.b.alt.warn{border-color:#d8a31a}
 #out .item{scroll-margin-top:calc(var(--hh,0px) + 64px)}
 .ins span{flex:0 0 100%}
+.wrap>.panel{--line:#1f2d32;border:1px solid #1f2d32;border-radius:4px}
+.wrap .fold{border-color:#1f2d32;border-radius:4px}
+.wrap .fold summary{color:#2dd4bf}
+.wrap button.b,.wrap a.b{border-radius:4px}
+.wrap button.b.alt,.wrap .tools button.b.alt{background:transparent;border:1px solid #7c5cbf;color:#c9bdf0;font-weight:600}
+.wrap button.b.alt:hover{background:#1a1330;color:#fff}
+.wrap button.b.primary,.wrap .tools button[data-a=s]{background:#0d9488;border:1px solid #2dd4bf;color:#04201c;font-weight:700;box-shadow:none}
+.wrap select,.wrap .ctl-field select,.wrap .ctl-field input,.wrap .ctl-accent-input{background-color:#0f0f0f;border-color:#1f2d32;border-radius:3px;color:#f1f5f9}
+.wrap select:focus,.wrap .ctl-field input:focus{border-color:#2dd4bf}
+.wrap textarea{border-color:#1f2d32;border-radius:3px}
+.ins{margin:10px 0 6px;font-size:13px}
+.irow{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.irow span{flex:0 0 100%;color:#94a3b8}
+.wrap .irow button.b.alt{flex:1 1 auto;padding:8px 4px;font-size:13px}
+#qhint{grid-column:1/-1;margin:0}
 </style>
 </head>
 <body>
@@ -248,11 +261,12 @@ body.ab .wrap{display:none}#about{scroll-margin-top:90px;max-width:760px;margin:
 <div class="wrap">
 <p class="sub">Paste text, pick a colour, and the cards rebuild live. Export each card as a PNG, zip, PDF slides, or editable PowerPoint.</p>
 <div class="panel">
-<div class="ins" id="ins"><span>Insert:</span><button class="b alt" type="button">Title</button><button class="b alt" type="button">Card</button><button class="b alt" type="button">Entry</button><button class="b alt" type="button">Highlight</button><button class="b alt" type="button">Accent</button></div>
+<details class="fold"><summary>Templates</summary><div class="btnrow" id="tpl"><button class="b alt" type="button" data-t="Timeline">Timeline</button><button class="b alt" type="button" data-t="Project update">Project update</button><button class="b alt" type="button" data-t="Research findings">Research findings</button><button class="b alt" type="button" data-t="Comparison">Comparison</button><button class="b alt" type="button" data-t="Announcement">Announcement</button><button class="b alt" type="button" data-t="Example">Example</button></div><p class="ctl-export-note">Replace the words in [brackets].</p></details>
+<details class="fold"><summary>New, open and backup</summary><div class="btnrow"><button class="b alt" id="new">New</button><button class="b alt" id="bk">Download backup</button><button class="b alt" id="op">Open backup</button><input type="file" id="file" accept=".json" hidden></div><p class="ctl-export-note">Your draft is saved only in this browser.</p></details>
+<div class="ins" id="ins"><div class="irow"><span>Start</span><button class="b alt" type="button" data-k="Title">Title</button><button class="b alt" type="button" data-k="Card">Timeline card</button><button class="b alt" type="button" data-k="Plain">Plain card</button></div><div class="irow"><span>Add to card</span><button class="b alt" type="button" data-k="Entry">Dated entry</button><button class="b alt" type="button" data-k="Bullet">Bullet point</button><button class="b alt" type="button" data-k="Highlight">Highlight</button><button class="b alt" type="button" data-k="Accent">Accent</button></div></div>
 <textarea id="src" spellcheck="false" aria-label="Formatted text"></textarea>
 
 <div class="save" id="st" role="status"></div>
-<details class="fold"><summary>Templates</summary><div class="proj" id="tpl"><button class="b alt" type="button" data-t="Timeline">Timeline</button><button class="b alt" type="button" data-t="Project update">Project update</button><button class="b alt" type="button" data-t="Research findings">Research findings</button><button class="b alt" type="button" data-t="Comparison">Comparison</button><button class="b alt" type="button" data-t="Announcement">Announcement</button><button class="b alt" type="button" data-t="Example">Example</button></div><p class="ctl-export-note">Replace the words in [brackets].</p></details>
 <details class="fold"><summary>Format guide</summary>
 <div class="ctl-hint-box">
   <code># Title</code> makes the heading. A blank line starts a new card. For a timeline card, start with <code>## Dates | Title</code> (add <code>| projected</code> for a dashed card), then lines like <code>Nov 11 | what happened</code>. Lines starting <code>&gt;</code> make a highlight box. Without <code>##</code>, the block is a plain card; wrap words in <code>**stars**</code> to colour them.
@@ -270,8 +284,9 @@ body.ab .wrap{display:none}#about{scroll-margin-top:90px;max-width:760px;margin:
     </select>
   </label>
   <label class="ctl-field">Quality
-    <select id="q"><option value="2">2x</option><option value="3" selected>3x</option></select>
+    <select id="q"><option value="2">Standard</option><option value="3" selected>Sharp</option><option value="4">Extra sharp</option></select>
   </label>
+  <p id="qhint" class="ctl-export-note"></p>
   <label class="ctl-field">Footer (source or handle)
     <input type="text" id="ft" placeholder="optional">
   </label>
@@ -300,7 +315,6 @@ body.ab .wrap{display:none}#about{scroll-margin-top:90px;max-width:760px;margin:
 </div>
 
 </details>
-<details class="fold"><summary>Project</summary><div class="proj"><button class="b alt" id="new">New</button><button class="b alt" id="bk">Download backup</button><button class="b alt" id="op">Open backup</button><input type="file" id="file" accept=".json" hidden></div><p class="ctl-export-note">Your draft is saved only in this browser.</p></details>
 <div id="expslot"><div id="exp">
 <div class="ctl-actions">
   <button class="b primary" id="all">Save all (zip)</button>
@@ -310,7 +324,7 @@ body.ab .wrap{display:none}#about{scroll-margin-top:90px;max-width:760px;margin:
   <button class="b alt" id="shr">Share all</button>
 </div>
 
-<p class="ctl-export-note">Exports: Wide 3x = 1920×1080, Square 3x = 1080×1080, Story 3x = 1080×1920, Instagram 4:5 3x = 1080×1350. Text shrinks automatically so every card keeps its exact size. The editable PowerPoint and PDF slides are always 16:9.</p>
+<p class="ctl-export-note">Image sizes follow the Size and Quality settings. Text shrinks automatically so every card keeps its exact size. The editable PowerPoint and PDF slides are always 16:9.</p>
 </div></div>
 </div>
 <div id="msg" role="status" aria-live="polite"></div>
@@ -472,7 +486,8 @@ function drawNav(){const hd=document.querySelector('header'),fix=hd&&/sticky|fix
  nav.replaceChildren(...items.map((it,i)=>{const b=document.createElement('button'),c=cards[i];b.type='button';b.className='b alt'+(it.querySelector('.flag')?' warn':'');
   b.textContent=(i+1)+'. '+((c.t==='tl'?c.ttl||c.when:strip((c.lines[0]||c.key[0]||'').replace(/^[-*•]\s+/,'')))||'Card');
   b.onclick=()=>it.scrollIntoView({behavior:'smooth',block:'start'});return b}))}
-function attention(){drawNav();const n=document.querySelectorAll('#out .flag').length,b=$('#attn');b.hidden=!n;b.textContent=n+(n===1?' card needs':' cards need')+' attention'}
+function hint(){const P=PRE[$('#size').value],q=+$('#q').value;$('#qhint').textContent=P.w*q+'×'+P.h*q+' px'}
+function attention(){hint();drawNav();const n=document.querySelectorAll('#out .flag').length,b=$('#attn');b.hidden=!n;b.textContent=n+(n===1?' card needs':' cards need')+' attention'}
 function render(){queueMicrotask(attention);
  const r=parse($('#src').value);title=r.title;cards=r.cards;
  $('#page-title').innerHTML=title?`<div class="hdr"><h2>${esc(title)}</h2></div>`:'';
@@ -825,7 +840,7 @@ function apply(d){if(!d||typeof d.src!=='string')throw 0;
  IDS.forEach(i=>{const e=$('#'+i);if(!(i in d))return;if(e.type==='checkbox')e.checked=!!d[i];else{const old=e.value;e.value=d[i];if(e.tagName==='SELECT'&&e.selectedIndex<0)e.value=old}});
  setTheme($('#theme').value);const h=toHex($('#cn').value.trim());if(h)setAccent(h);updatePalette();$('#fsv').textContent=$('#fs').value+'%';render()}
 const panel=$('#src').closest('.panel');
-['input','change','click'].forEach(t=>panel.addEventListener(t,e=>{if(e.target.id!=='file'&&!e.target.closest('.proj,#exp,summary')&&(t!=='click'||e.target.closest('#sw button')))touch()}));
+['input','change','click'].forEach(t=>panel.addEventListener(t,e=>{if(e.target.id!=='file'&&!e.target.closest('.btnrow,#exp,summary')&&(t!=='click'||e.target.closest('#sw button')))touch()}));
 addEventListener('pagehide',()=>{if(timer)saveDraft()});
 $('#new').onclick=()=>{if(confirm('Clear the current text? Download a backup first if you need it.')){$('#src').value='';$('#ft').value='';render();saveDraft()}};
 $('#bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state())],{type:'application/json'}));a.download='banner-studio-project.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
@@ -888,14 +903,15 @@ function insert(kind){
  const titleOnly=block.length&&block.every(l=>/^#\s/.test(l.trim()));
  if(kind==='Entry'&&head>=0){const at=offset(Math.max(row,first+head));put(at,at,'\nDate | What happened','Date');return}
  if(kind==='Highlight'&&block.length&&!titleOnly){const at=offset(last);put(at,at,'\n> Key point','Key point');return}
- const text=kind==='Card'?'## Dates | Card title':kind==='Entry'?'## Dates | Card title\nDate | What happened':'> Key point';
- const word=kind==='Card'?'Dates':kind==='Entry'?'Date':'Key point';
+ if(kind==='Bullet'&&block.length&&!titleOnly){const at=offset(head>=0?Math.max(row,first+head):row);put(at,at,'\nYour point','Your point');return}
+ const text=kind==='Plain'||kind==='Bullet'?'Your point':kind==='Card'?'## Dates | Card title':kind==='Entry'?'## Dates | Card title\nDate | What happened':'> Key point';
+ const word=kind==='Plain'||kind==='Bullet'?'Your point':kind==='Card'?'Dates':kind==='Entry'?'Date':'Key point';
  const at=full(row)?offset(last):a,left=v.slice(0,at),right=v.slice(at);
  const pre=!left?'':left.endsWith('\n\n')?'':left.endsWith('\n')?'\n':'\n\n';
  const post=!right||right.startsWith('\n\n')?'':right.startsWith('\n')?'\n':'\n\n';
  put(at,at,pre+text+post,word)}
 $('#ins').addEventListener('mousedown',e=>e.preventDefault());
-$('#ins').onclick=e=>{const b=e.target.closest('button');if(b)insert(b.textContent)};
+$('#ins').onclick=e=>{const b=e.target.closest('button');if(b)insert(b.dataset.k)};
 const mq=matchMedia('(max-width:700px)'),place=()=>$(mq.matches?'#expbelow':'#expslot').appendChild($('#exp'));mq.addEventListener('change',place);place();
 loadSiteConfig();
 })();

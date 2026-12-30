@@ -200,6 +200,14 @@ body.ab .wrap{display:none}#about{scroll-margin-top:90px;max-width:760px;margin:
 .warn,#attn{border:1px dashed #d8a31a;border-radius:10px;padding:8px 12px;font-size:13px}#attn{display:block;width:100%;min-height:44px;margin:8px 0;background:none;color:inherit;cursor:pointer}#attn[hidden]{display:none}.pv{cursor:zoom-in}
 #view{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column;padding:12px;gap:12px}#view[hidden]{display:none}#vbox{flex:1;min-height:0;position:relative;overflow:hidden}#vbox>*{position:absolute;transform-origin:top left}.vbar{display:flex;gap:12px;align-items:center;justify-content:center;color:#fff}
 .edit{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.edit button{min-height:40px;padding:6px 12px;font-size:13px}.edit button:disabled{opacity:.35}#undo{position:sticky;bottom:8px;z-index:20;background:#1d1336;color:#fff;border-radius:10px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center}#undo[hidden]{display:none}
+.ins{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:0 0 6px;font-size:13px}
+.wrap .ins button.b.alt{border-color:#d8a31a;padding:8px 7px;font-size:13px}
+.cnav{position:sticky;top:var(--hh,0px);z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 0;background:#000}
+.cnav[hidden]{display:none}
+.wrap .cnav button.b.alt{flex:none;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f1f5f9;border-color:#3b2f5e}
+.wrap .cnav button.b.alt.warn{border-color:#d8a31a}
+#out .item{scroll-margin-top:calc(var(--hh,0px) + 64px)}
+.ins span{flex:0 0 100%}
 </style>
 </head>
 <body>
@@ -240,6 +248,7 @@ body.ab .wrap{display:none}#about{scroll-margin-top:90px;max-width:760px;margin:
 <div class="wrap">
 <p class="sub">Paste text, pick a colour, and the cards rebuild live. Export each card as a PNG, zip, PDF slides, or editable PowerPoint.</p>
 <div class="panel">
+<div class="ins" id="ins"><span>Insert:</span><button class="b alt" type="button">Title</button><button class="b alt" type="button">Card</button><button class="b alt" type="button">Entry</button><button class="b alt" type="button">Highlight</button><button class="b alt" type="button">Accent</button></div>
 <textarea id="src" spellcheck="false" aria-label="Formatted text"></textarea>
 
 <div class="save" id="st" role="status"></div>
@@ -308,6 +317,7 @@ body.ab .wrap{display:none}#about{scroll-margin-top:90px;max-width:760px;margin:
 <div id="page-title"></div>
 <button id="attn" type="button" hidden></button>
 <div id="undo" role="status" hidden><span></span> <button class="b alt" type="button">Undo</button></div>
+<nav class="cnav" id="cnav" aria-label="Jump to card" hidden></nav>
 <div id="out"></div>
 <div id="expbelow"></div>
 <div id="view" role="dialog" aria-modal="true" aria-label="Card preview" hidden><div id="vbox"></div><div class="vbar"><button class="b alt" id="vprev" aria-label="Previous card">‹</button><span id="vn"></span><button class="b alt" id="vnext" aria-label="Next card">›</button><button class="b" id="vclose">Close</button></div></div>
@@ -458,7 +468,11 @@ function layout(){
  const P=PRE[$('#size').value];
  document.querySelectorAll('.pv').forEach(pv=>{const n=pv.firstElementChild,k=Math.min(1,pv.clientWidth/P.w);n.style.transform=`scale(${k})`;n.style.transformOrigin='top left';pv.style.height=(P.h*k)+'px'});
 }
-function attention(){const n=document.querySelectorAll('#out .flag').length,b=$('#attn');b.hidden=!n;b.textContent=n+(n===1?' card needs':' cards need')+' attention'}
+function drawNav(){const hd=document.querySelector('header'),fix=hd&&/sticky|fixed/.test(getComputedStyle(hd).position);document.documentElement.style.setProperty('--hh',(fix?hd.offsetHeight:0)+'px');const items=[...document.querySelectorAll('#out .item')],nav=$('#cnav');nav.hidden=items.length<2;
+ nav.replaceChildren(...items.map((it,i)=>{const b=document.createElement('button'),c=cards[i];b.type='button';b.className='b alt'+(it.querySelector('.flag')?' warn':'');
+  b.textContent=(i+1)+'. '+((c.t==='tl'?c.ttl||c.when:strip((c.lines[0]||c.key[0]||'').replace(/^[-*•]\s+/,'')))||'Card');
+  b.onclick=()=>it.scrollIntoView({behavior:'smooth',block:'start'});return b}))}
+function attention(){drawNav();const n=document.querySelectorAll('#out .flag').length,b=$('#attn');b.hidden=!n;b.textContent=n+(n===1?' card needs':' cards need')+' attention'}
 function render(){queueMicrotask(attention);
  const r=parse($('#src').value);title=r.title;cards=r.cards;
  $('#page-title').innerHTML=title?`<div class="hdr"><h2>${esc(title)}</h2></div>`:'';
@@ -743,7 +757,7 @@ async function shareAll(){
 }
 $('#out').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=[...document.querySelectorAll('#out .item')].indexOf(b.closest('.item'));b.dataset.a==='s'?save(i):copy(i)});
 $('#all').onclick=saveAll;$('#pdf').onclick=savePdf;$('#ppte').onclick=saveEditable;$('#shr').onclick=shareAll;
-['src','size','q','ft','solid','hdr'].forEach(id=>{$('#'+id).addEventListener('input',render);$('#'+id).addEventListener('change',render)});
+['src','size','q','ft','solid','hdr'].forEach(id=>{$('#'+id).addEventListener('input',render);if(id!=='src')$('#'+id).addEventListener('change',render)});
 $('#theme').addEventListener('change',e=>{
   const prev=$('#cn').value.trim().toLowerCase();
   setTheme(e.target.value);
@@ -847,6 +861,41 @@ TPL.Example=SAMPLE;
 $('#tpl').onclick=e=>{const t=e.target.closest('button[data-t]');if(!t)return;const v=TPL[t.dataset.t],cur=$('#src').value;
  if(cur.trim()&&cur!==v&&!confirm('Replace your current text with this template? Download a backup first if you need it.'))return;
  setSrc(v);saveDraft()};
+function insert(kind){
+ const e=$('#src'),v=e.value;let a=e.selectionStart,z=e.selectionEnd;
+ const put=(from,to,text,word)=>{e.focus();e.setSelectionRange(from,to);
+  if(!document.execCommand('insertText',false,text)){e.setRangeText(text,from,to,'end');e.dispatchEvent(new Event('input',{bubbles:true}))}
+  const k=from+text.lastIndexOf(word);pick(k,k+word.length)};
+ const pick=(x,y)=>{e.focus();e.setSelectionRange(x,y);const lh=parseFloat(getComputedStyle(e).lineHeight)||21;e.scrollTop=Math.max(0,(e.value.slice(0,x).split('\n').length-3)*lh)};
+ if(kind==='Accent'){
+  const sel=v.slice(a,z),t=sel.trim();
+  if(sel.includes('\n')){$('#st').textContent='Select words on one line.';return}
+  if(v.slice(v.lastIndexOf('\n',a-1)+1).trimStart().startsWith('#')){$('#st').textContent='Headings can’t be coloured.';return}
+  if(t){const from=a+sel.indexOf(t);put(from,from+t.length,'**'+t+'**',t)}else put(a,a,'**word**','word');
+  return}
+ if(kind==='Title'){
+  const m=/^[ \t]*#[ \t]+/m.exec(v);
+  if(m){const x=m.index+m[0].length,n=v.indexOf('\n',x);pick(x,n<0?v.length:n);return}
+  put(0,0,'# Your title'+(v.trim()?'\n\n':''),'Your title');return}
+ const end=v.trimEnd().length;if(a>end)a=end;
+ const lines=v.split('\n');let row=v.slice(0,a).split('\n').length-1;
+ const full=i=>i>=0&&i<lines.length&&lines[i].trim()!=='';
+ let first=row,last=row;
+ if(full(row)){while(full(first-1))first--;while(full(last+1))last++}
+ const block=full(row)?lines.slice(first,last+1):[];
+ const head=block.findIndex(l=>l.trim().startsWith('##'));
+ const offset=i=>lines.slice(0,i+1).join('\n').length;
+ const titleOnly=block.length&&block.every(l=>/^#\s/.test(l.trim()));
+ if(kind==='Entry'&&head>=0){const at=offset(Math.max(row,first+head));put(at,at,'\nDate | What happened','Date');return}
+ if(kind==='Highlight'&&block.length&&!titleOnly){const at=offset(last);put(at,at,'\n> Key point','Key point');return}
+ const text=kind==='Card'?'## Dates | Card title':kind==='Entry'?'## Dates | Card title\nDate | What happened':'> Key point';
+ const word=kind==='Card'?'Dates':kind==='Entry'?'Date':'Key point';
+ const at=full(row)?offset(last):a,left=v.slice(0,at),right=v.slice(at);
+ const pre=!left?'':left.endsWith('\n\n')?'':left.endsWith('\n')?'\n':'\n\n';
+ const post=!right||right.startsWith('\n\n')?'':right.startsWith('\n')?'\n':'\n\n';
+ put(at,at,pre+text+post,word)}
+$('#ins').addEventListener('mousedown',e=>e.preventDefault());
+$('#ins').onclick=e=>{const b=e.target.closest('button');if(b)insert(b.textContent)};
 const mq=matchMedia('(max-width:700px)'),place=()=>$(mq.matches?'#expbelow':'#expslot').appendChild($('#exp'));mq.addEventListener('change',place);place();
 loadSiteConfig();
 })();

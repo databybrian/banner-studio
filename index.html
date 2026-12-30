@@ -157,7 +157,7 @@ h1.top{line-height:1.15}
 .foot p{margin:8px 0 0;padding-top:8px;border-top:1px solid #3b2f5e;align-self:stretch}
 .foot p a{color:#5eead4;margin-left:6px}
 .sub{color:#94a3b8}
-.wrap>.panel{color-scheme:dark;--bg:#000;--panel:#0b1113;--line:#3b2f5e;--ink:#f1f5f9;--mute:#94a3b8;--sub-surface:#05080a;--sub-surface-soft:#05080a;color:var(--ink)}
+.wrap #side>.panel{color-scheme:dark;--bg:#000;--panel:#0b1113;--line:#3b2f5e;--ink:#f1f5f9;--mute:#94a3b8;--sub-surface:#05080a;--sub-surface-soft:#05080a;color:var(--ink)}
 .wrap button.b{min-height:44px;font-family:inherit}
 .wrap button.b.primary,.wrap .tools button[data-a=s]{background:#0f766e;color:#fff}
 .tools button.b.alt{color:#f1f5f9;border-color:#3b2f5e}
@@ -206,7 +206,7 @@ body.ab .wrap{display:none}#about{scroll-margin-top:90px;max-width:760px;margin:
 .wrap .cnav button.b.alt.warn{border-color:#d8a31a}
 #out .item{scroll-margin-top:calc(var(--hh,0px) + 64px)}
 .ins span{flex:0 0 100%}
-.wrap>.panel{--line:#1f2d32;border:1px solid #1f2d32;border-radius:4px}
+.wrap #side>.panel{--line:#1f2d32;border:1px solid #1f2d32;border-radius:4px}
 .wrap .fold{border-color:#1f2d32;border-radius:4px}
 .wrap .fold summary{color:#2dd4bf}
 .wrap button.b,.wrap a.b{border-radius:4px}
@@ -221,6 +221,17 @@ body.ab .wrap{display:none}#about{scroll-margin-top:90px;max-width:760px;margin:
 .irow span{flex:0 0 100%;color:#94a3b8}
 .wrap .irow button.b.alt{flex:1 1 auto;padding:8px 4px;font-size:13px}
 #qhint{grid-column:1/-1;margin:0}
+#zoom{display:none}
+@media (min-width:1000px){
+.topbar-in{max-width:1400px}
+.wrap{max-width:1400px;display:grid;grid-template-columns:minmax(380px,440px) minmax(0,1fr);gap:20px;padding:0 16px;height:calc(100vh - var(--hh,65px));height:calc(100dvh - var(--hh,65px))}
+#side,#work{min-height:0;overflow-y:auto;scrollbar-gutter:stable}
+#side{padding:16px 4px 24px 0}#work{padding:0 4px 24px 0}
+#zoom{display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:6;height:56px;background:#000;font-size:13px;color:#94a3b8}
+.wrap #zoom button[aria-pressed="true"]{background:#0d9488;border-color:#2dd4bf;color:#04201c}
+.cnav{top:56px}
+.pv{max-width:100%;overflow-x:auto}
+}
 </style>
 </head>
 <body>
@@ -259,6 +270,7 @@ body.ab .wrap{display:none}#about{scroll-margin-top:90px;max-width:760px;margin:
 <div class="ax"><img src="assets/images/axorient-mark.svg" width="44" height="44" alt=""><div><b>An Axorient product</b><p>Structure. Direction. Practical solutions.</p><a href="https://axorient.co.ke/">Visit Axorient ›</a></div></div>
 <p id="support" hidden>Enjoying Banner Studio? <a id="kofi" target="_blank" rel="noopener noreferrer">Buy me a coffee</a></p></main>
 <div class="wrap">
+<div id="side">
 <p class="sub">Paste text, pick a colour, and the cards rebuild live. Export each card as a PNG, zip, PDF slides, or editable PowerPoint.</p>
 <div class="panel">
 <details class="fold"><summary>Templates</summary><div class="btnrow" id="tpl"><button class="b alt" type="button" data-t="Timeline">Timeline</button><button class="b alt" type="button" data-t="Project update">Project update</button><button class="b alt" type="button" data-t="Research findings">Research findings</button><button class="b alt" type="button" data-t="Comparison">Comparison</button><button class="b alt" type="button" data-t="Announcement">Announcement</button><button class="b alt" type="button" data-t="Example">Example</button></div><p class="ctl-export-note">Replace the words in [brackets].</p></details>
@@ -327,6 +339,9 @@ body.ab .wrap{display:none}#about{scroll-margin-top:90px;max-width:760px;margin:
 <p class="ctl-export-note">Image sizes follow the Size and Quality settings. Text shrinks automatically so every card keeps its exact size. The editable PowerPoint and PDF slides are always 16:9.</p>
 </div></div>
 </div>
+</div>
+<div id="work">
+<div id="zoom" role="group" aria-label="Preview zoom"><span>Zoom</span><button class="b alt" type="button" data-z="fit" aria-pressed="true">Fit</button><button class="b alt" type="button" data-z="0.75" aria-pressed="false">75%</button><button class="b alt" type="button" data-z="1" aria-pressed="false">100%</button></div>
 <div id="msg" role="status" aria-live="polite"></div>
 <div id="page-title"></div>
 <button id="attn" type="button" hidden></button>
@@ -334,6 +349,7 @@ body.ab .wrap{display:none}#about{scroll-margin-top:90px;max-width:760px;margin:
 <nav class="cnav" id="cnav" aria-label="Jump to card" hidden></nav>
 <div id="out"></div>
 <div id="expbelow"></div>
+</div>
 <div id="view" role="dialog" aria-modal="true" aria-label="Card preview" hidden><div id="vbox"></div><div class="vbar"><button class="b alt" id="vprev" aria-label="Previous card">‹</button><span id="vn"></span><button class="b alt" id="vnext" aria-label="Next card">›</button><button class="b" id="vclose">Close</button></div></div>
 </div>
 <footer class="foot">Banner Studio is an <a href="https://axorient.co.ke/">Axorient</a> product · Practical solutions · © 2026</footer>
@@ -478,16 +494,24 @@ function fit(w){
  const c=w.lastElementChild;let s=+$('#fs').value/100;w.style.setProperty('--fs',s);
  while(s>0.4&&(c.scrollHeight>c.clientHeight+1||w.scrollHeight>w.clientHeight+1)){s=Math.round((s-0.03)*100)/100;w.style.setProperty('--fs',s)}
 }
+const wide=matchMedia('(min-width:1000px)');let zoom='fit';
 function layout(){
- const P=PRE[$('#size').value];
- document.querySelectorAll('.pv').forEach(pv=>{const n=pv.firstElementChild,k=Math.min(1,pv.clientWidth/P.w);n.style.transform=`scale(${k})`;n.style.transformOrigin='top left';pv.style.height=(P.h*k)+'px'});
+ const P=PRE[$('#size').value],W=wide.matches,nav=$('#cnav'),room=$('#work').clientHeight-$('#zoom').offsetHeight-(nav.hidden?0:nav.offsetHeight)-16;
+ document.querySelectorAll('.pv').forEach(pv=>{const n=pv.firstElementChild;pv.style.width='';pv.style.overflowX='';
+  let k=Math.min(1,pv.clientWidth/P.w);
+  if(W)k=zoom==='fit'?Math.min(k,Math.max(120,room)/P.h):+zoom;
+  n.style.transform=`scale(${k})`;n.style.transformOrigin='top left';pv.style.height=(P.h*k)+'px';
+  if(W){pv.style.overflowX=P.w*k>pv.clientWidth+1?'auto':'hidden';pv.style.width=(P.w*k)+'px';pv.style.height=(P.h*k+pv.offsetHeight-pv.clientHeight)+'px'}});
 }
+function go(el){if(!wide.matches)return el.scrollIntoView({behavior:'smooth',block:'start'});
+ const w=$('#work'),nav=$('#cnav');w.scrollBy({top:el.getBoundingClientRect().top-w.getBoundingClientRect().top-$('#zoom').offsetHeight-(nav.hidden?0:nav.offsetHeight),behavior:'smooth'})}
+$('#zoom').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;zoom=t.dataset.z;document.querySelectorAll('#zoom button').forEach(b=>b.setAttribute('aria-pressed',b===t));layout()});
 function drawNav(){const hd=document.querySelector('header'),fix=hd&&/sticky|fixed/.test(getComputedStyle(hd).position);document.documentElement.style.setProperty('--hh',(fix?hd.offsetHeight:0)+'px');const items=[...document.querySelectorAll('#out .item')],nav=$('#cnav');nav.hidden=items.length<2;
  nav.replaceChildren(...items.map((it,i)=>{const b=document.createElement('button'),c=cards[i];b.type='button';b.className='b alt'+(it.querySelector('.flag')?' warn':'');
   b.textContent=(i+1)+'. '+((c.t==='tl'?c.ttl||c.when:strip((c.lines[0]||c.key[0]||'').replace(/^[-*•]\s+/,'')))||'Card');
-  b.onclick=()=>it.scrollIntoView({behavior:'smooth',block:'start'});return b}))}
+  b.onclick=()=>go(it);return b}))}
 function hint(){const P=PRE[$('#size').value],q=+$('#q').value;$('#qhint').textContent=P.w*q+'×'+P.h*q+' px'}
-function attention(){hint();drawNav();const n=document.querySelectorAll('#out .flag').length,b=$('#attn');b.hidden=!n;b.textContent=n+(n===1?' card needs':' cards need')+' attention'}
+function attention(){hint();drawNav();const n=document.querySelectorAll('#out .flag').length,b=$('#attn');b.hidden=!n;b.textContent=n+(n===1?' card needs':' cards need')+' attention';layout()}
 function render(){queueMicrotask(attention);
  const r=parse($('#src').value);title=r.title;cards=r.cards;
  $('#page-title').innerHTML=title?`<div class="hdr"><h2>${esc(title)}</h2></div>`:'';
@@ -858,7 +882,7 @@ $('#vprev').onclick=()=>show(vi-1);$('#vnext').onclick=()=>show(vi+1);$('#vclose
 addEventListener('keydown',e=>{if($('#view').hidden)return;if(e.key==='Escape')shut();if(e.key==='ArrowLeft')show(vi-1);if(e.key==='ArrowRight')show(vi+1)});
 addEventListener('resize',()=>{if(!$('#view').hidden)show(vi)});
 $('#vbox').addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});$('#vbox').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)show(vi+(d<0?1:-1))});
-let at=0;$('#attn').onclick=()=>{const f=document.querySelectorAll('#out .flag');f[at++%f.length].scrollIntoView({behavior:'smooth',block:'center'})};
+let at=0;$('#attn').onclick=()=>{const f=document.querySelectorAll('#out .flag');go(f[at++%f.length].closest('.item'))};
 function split(text){const head=[],blocks=[];let b=null;
  for(const raw of text.replace(/\r/g,'').split('\n')){const l=raw.trim();if(!l){b=null;continue}if(/^#\s/.test(l)){head.push(raw);b=null;continue}if(l.startsWith('##')||!b)blocks.push(b=[]);b.push(raw)}
  return{head,blocks:blocks.map(x=>x.join('\n'))}}

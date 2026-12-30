@@ -13,6 +13,7 @@ Live demo: https://studio.axorient.co.ke/
 ## Features
 
 - **Live preview**: cards rebuild as you type
+- **Desktop workspace**: from 1000 px wide, controls on the left and cards on the right, with Fit, 75% and 100% preview zoom
 - **Four sizes**: Wide 16:9, Square 1:1, Story 9:16, Instagram 4:5
 - **Auto-fit**: text shrinks to hold the exact card ratio (Wide at 3x exports exactly 1920×1080)
 - **Accent colour**: name or hex, with swatches
